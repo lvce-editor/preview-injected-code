@@ -1,4 +1,5 @@
 import type { ConditionResult } from '../ConditionResult/ConditionResult.ts'
+import type { Locator } from '../Locator/Locator.ts'
 import * as GetConditionName from '../GetConditionName/GetConditionName.ts'
 import * as QuerySelectorWithOptions from '../QuerySelectorWithOptions/QuerySelectorWithOptions.ts'
 import * as SingleElementConditions from '../SingleElementConditions/SingleElementConditions.ts'
@@ -7,11 +8,12 @@ import * as Timeout from '../Timeout/Timeout.ts'
 
 const maxTimeout = 2000
 
-export const checkSingleElementCondition = async (locator: any, fnName: number | string, options: any): Promise<ConditionResult> => {
+export const checkSingleElementCondition = async (locator: Locator, fnName: number | string, options: object): Promise<ConditionResult> => {
   const startTime = Time.getTimeStamp()
   const endTime = startTime + maxTimeout
   let currentTime = startTime
-  const fn = SingleElementConditions[GetConditionName.getConditionName(fnName)]
+  const name = GetConditionName.getConditionName(fnName) as keyof typeof SingleElementConditions
+  const fn = SingleElementConditions[name] as (element: Element, options: object) => boolean
   while (currentTime < endTime) {
     const element = QuerySelectorWithOptions.querySelectorWithOptions(locator._selector, {
       hasText: locator._hasText,

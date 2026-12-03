@@ -1,10 +1,10 @@
 import { querySelector } from '../QuerySelector/QuerySelector.ts'
 
 export const querySelectorWithOptions = (
-  selector: any,
+  selector: string,
 
   { nth = -1, hasText = '' } = {},
-): any => {
+): Element | undefined => {
   let elements = querySelector(selector)
   if (hasText) {
     elements = elements.filter((element) => element.textContent === hasText)
