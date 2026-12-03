@@ -1,6 +1,7 @@
+import type { Locator } from '../Locator/Locator.ts'
 import * as QuerySelectorWithOptions from '../QuerySelectorWithOptions/QuerySelectorWithOptions.ts'
 
-export const toHaveText = (locator): any => {
+export const toHaveText = (locator: Locator): Readonly<{ actual: string | null; wasFound: boolean }> => {
   const element = QuerySelectorWithOptions.querySelectorWithOptions(locator._selector, {
     nth: locator._nth,
     hasText: locator._hasText,
@@ -17,7 +18,7 @@ export const toHaveText = (locator): any => {
   }
 }
 
-export const toHaveAttribute = (locator, { key, value }): any => {
+export const toHaveAttribute = (locator: Locator, { key }: Readonly<{ key: string }>): Readonly<{ actual: string | null; wasFound: boolean }> => {
   const element = QuerySelectorWithOptions.querySelectorWithOptions(locator._selector, {
     nth: locator._nth,
     hasText: locator._hasText,
@@ -35,7 +36,7 @@ export const toHaveAttribute = (locator, { key, value }): any => {
   }
 }
 
-export const toHaveCount = (locator, { count }): any => {
+export const toHaveCount = (locator: Locator): Readonly<{ actual: number }> => {
   const elements = QuerySelectorWithOptions.querySelector(locator._selector)
   const actualCount = elements.length
   return {
@@ -43,7 +44,7 @@ export const toHaveCount = (locator, { count }): any => {
   }
 }
 
-const stringifyElement = (element): any => {
+const stringifyElement = (element: HTMLElement): string => {
   if (element.id) {
     return `#${element.id}`
   }
@@ -56,15 +57,15 @@ const stringifyElement = (element): any => {
   return element.tagName
 }
 
-export const toBeFocused = (locator): any => {
+export const toBeFocused = (locator: Locator): Readonly<{ actual: string }> => {
   const { activeElement } = document
-  const stringifiedActiveElement = stringifyElement(activeElement)
+  const stringifiedActiveElement = stringifyElement(activeElement as HTMLElement)
   return {
     actual: stringifiedActiveElement,
   }
 }
 
-export const toHaveClass = (locator, { className }): any => {
+export const toHaveClass = (locator: Locator, { className }: Readonly<{ className: string }>): Readonly<{ actual: string; wasFound: boolean }> => {
   const [element] = QuerySelectorWithOptions.querySelector(locator._selector)
   if (!element) {
     return {
@@ -78,7 +79,7 @@ export const toHaveClass = (locator, { className }): any => {
   }
 }
 
-export const toHaveId = (locator): any => {
+export const toHaveId = (locator: Locator): Readonly<{ actual: string; wasFound: boolean }> => {
   const [element] = QuerySelectorWithOptions.querySelector(locator._selector)
   if (!element) {
     return {
@@ -92,7 +93,7 @@ export const toHaveId = (locator): any => {
   }
 }
 
-export const toHaveCss = (locator, { key }): any => {
+export const toHaveCss = (locator: Locator, { key }: Readonly<{ key: string }>): Readonly<{ actual: string; wasFound: boolean }> => {
   const [element] = QuerySelectorWithOptions.querySelector(locator._selector)
   if (!element) {
     return {
@@ -101,7 +102,7 @@ export const toHaveCss = (locator, { key }): any => {
     }
   }
   const style = getComputedStyle(element)
-  const actual = style[key]
+  const actual = (style as unknown as Readonly<Record<string, string>>)[key]
   return {
     wasFound: true,
     actual,

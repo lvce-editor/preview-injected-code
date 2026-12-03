@@ -1,6 +1,6 @@
 import * as ConditionErrors from '../ConditionErrors/ConditionErrors.ts'
 
-export const getFunction = (fnName: string): any => {
+export const getFunction = (fnName: string): (typeof ConditionErrors)[keyof typeof ConditionErrors] => {
   switch (fnName) {
     case 'toBeVisible':
       return ConditionErrors.toBeVisible

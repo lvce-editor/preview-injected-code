@@ -1,9 +1,9 @@
-let port: any = undefined
+let port: MessagePort
 
-export const set = (value: any): void => {
+export const set = (value: MessagePort): void => {
   port = value
 }
 
-export const get = (): any => {
+export const get = (): MessagePort => {
   return port
 }
