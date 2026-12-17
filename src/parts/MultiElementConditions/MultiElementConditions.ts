@@ -1,7 +1,4 @@
-export const toHaveCount = (
-  elements: readonly HTMLElement[],
-  { count }: { readonly count: number },
-): boolean => {
+export const toHaveCount = (elements: readonly HTMLElement[], { count }: { readonly count: number }): boolean => {
   return elements.length === count
 }
 
