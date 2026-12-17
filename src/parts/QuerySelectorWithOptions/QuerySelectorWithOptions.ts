@@ -19,7 +19,7 @@ export const querySelectorWithOptions = (
   if (nth === -1) {
     throw new Error(`too many matching elements for ${selector}, matching ${elements.length}`)
   }
-  const element = elements[nth]
+  const element = elements[nth] as Element | undefined
   if (!element) {
     throw new Error(`selector not found: ${selector}`)
   }

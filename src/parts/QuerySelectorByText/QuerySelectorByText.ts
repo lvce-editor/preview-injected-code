@@ -1,8 +1,4 @@
-export const querySelectorByText = (
-   
-  root: Element,
-  text: string,
-): readonly HTMLElement[] => {
+export const querySelectorByText = (root: Element, text: string): readonly HTMLElement[] => {
   let node: Node | null
   const elements: HTMLElement[] = []
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null)
