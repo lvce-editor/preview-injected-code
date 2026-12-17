@@ -4,7 +4,9 @@ import * as TestCommandMap from '../TestCommandMap/TestCommandMap.ts'
 export const handleMessageFromTestPort = async (event: MessageEvent<RpcRequest>): Promise<void> => {
   const { data, target } = event
   const { method, params, id } = data
-  const fn = TestCommandMap.testCommandMap[method as keyof typeof TestCommandMap.testCommandMap] as (...args: readonly unknown[]) => unknown
+  const fn = TestCommandMap.testCommandMap[method as keyof typeof TestCommandMap.testCommandMap] as
+    | ((...args: readonly unknown[]) => unknown)
+    | undefined
   if (!fn) {
     throw new Error('unsupported method')
   }

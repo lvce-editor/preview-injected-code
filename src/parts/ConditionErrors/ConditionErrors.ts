@@ -75,7 +75,7 @@ export const toBeFocused = (locator: Locator): string => {
 }
 
 export const toHaveClass = (locator: Locator, { className }: Readonly<{ className: string }>): string => {
-  const [element] = QuerySelector.querySelector(locator._selector)
+  const element = QuerySelector.querySelector(locator._selector).at(0)
   const locatorString = printLocator(locator)
   if (!element) {
     return `expected ${locatorString} to have class ${className} but element was not found`
@@ -84,7 +84,7 @@ export const toHaveClass = (locator: Locator, { className }: Readonly<{ classNam
 }
 
 export const toHaveId = (locator: Locator, { id }: Readonly<{ id: string }>): string => {
-  const [element] = QuerySelector.querySelector(locator._selector)
+  const element = QuerySelector.querySelector(locator._selector).at(0)
   const locatorString = printLocator(locator)
   if (!element) {
     return `expected ${locatorString} to have id ${id} but element was not found`
@@ -98,7 +98,7 @@ export const toBeHidden = (locator: Locator): string => {
 }
 
 export const toHaveCss = (locator: Locator, { key, value }: Readonly<{ key: string; value: string }>): string => {
-  const [element] = QuerySelector.querySelector(locator._selector)
+  const element = QuerySelector.querySelector(locator._selector).at(0)
   const locatorString = printLocator(locator)
   if (!element) {
     return `expected ${locatorString} to have css ${key} ${value} but element was not found`

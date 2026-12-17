@@ -66,7 +66,7 @@ export const toBeFocused = (locator: Locator): Readonly<{ actual: string }> => {
 }
 
 export const toHaveClass = (locator: Locator, { className }: Readonly<{ className: string }>): Readonly<{ actual: string; wasFound: boolean }> => {
-  const [element] = QuerySelectorWithOptions.querySelector(locator._selector)
+  const element = QuerySelectorWithOptions.querySelector(locator._selector).at(0)
   if (!element) {
     return {
       wasFound: false,
@@ -80,7 +80,7 @@ export const toHaveClass = (locator: Locator, { className }: Readonly<{ classNam
 }
 
 export const toHaveId = (locator: Locator): Readonly<{ actual: string; wasFound: boolean }> => {
-  const [element] = QuerySelectorWithOptions.querySelector(locator._selector)
+  const element = QuerySelectorWithOptions.querySelector(locator._selector).at(0)
   if (!element) {
     return {
       wasFound: false,
@@ -94,7 +94,7 @@ export const toHaveId = (locator: Locator): Readonly<{ actual: string; wasFound:
 }
 
 export const toHaveCss = (locator: Locator, { key }: Readonly<{ key: string }>): Readonly<{ actual: string; wasFound: boolean }> => {
-  const [element] = QuerySelectorWithOptions.querySelector(locator._selector)
+  const element = QuerySelectorWithOptions.querySelector(locator._selector).at(0)
   if (!element) {
     return {
       wasFound: false,
