@@ -6,8 +6,8 @@ import * as CheckSingleElementCondition from '../src/parts/CheckSingleElementCon
 test.each([11, 'toHaveText'])('accepts condition %s in webviews', async (condition) => {
   document.body.innerHTML = '<button class="target">Save</button>'
   const locator = { _selector: '.target' }
-  await expect(CheckSingleElementCondition.checkSingleElementCondition(locator, condition, { text: 'Save' })).resolves.toEqual({ error: false })
-  expect(await CheckConditionError.checkConditionError(condition, locator)).toEqual({ actual: 'Save', wasFound: true })
+  await expect(CheckSingleElementCondition.checkSingleElementCondition(locator, condition, { text: 'Save' })).resolves.toStrictEqual({ error: false })
+  expect(await CheckConditionError.checkConditionError(condition, locator)).toStrictEqual({ actual: 'Save', wasFound: true })
   document.body.replaceChildren()
-  expect(await CheckConditionError.checkConditionError(condition, locator)).toEqual({ actual: '', wasFound: false })
+  expect(await CheckConditionError.checkConditionError(condition, locator)).toStrictEqual({ actual: '', wasFound: false })
 })
